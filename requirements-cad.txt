@@ -1,0 +1,28 @@
+
+# Python 3.11
+
+# Numerical computing
+numpy==2.2.6
+scipy==1.15.1
+pandas==2.2.3
+
+# CAD geometry
+build123d==0.9.1
+cadquery-ocp
+
+# Mesh processing
+trimesh==4.5.3
+networkx==3.4.2
+scikit-image==0.24.0
+
+# Computer vision
+opencv-python-headless==4.10.0.84
+Pillow==10.4.0
+
+# Geometry and analysis
+scikit-learn==1.6.1
+matplotlib==3.10.0
+
+# Data handling
+PyYAML==6.0.2
+tqdm==4.67.1

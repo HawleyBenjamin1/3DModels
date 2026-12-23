@@ -1,0 +1,7 @@
+# Python
+.venv/
+cad-env
+generation-env
+__pycache__/
+*.pyc
+
