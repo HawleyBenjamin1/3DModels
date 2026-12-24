@@ -9,5 +9,3 @@ Generate front, side, top and isometric views.
 Using TripoSR, generate approximate reference meshes. 
 With OpenCV, analyze the views and extract geometric information. 
 Generate editable mechanical geometry with build123d. 
-
-Check out the repo and let me know if you have questions. After that we will create an implementation plan.
