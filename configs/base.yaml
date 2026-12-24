@@ -1,0 +1,21 @@
+# Base configuration for the generation stages (consumed by generation-env).
+model_id: stabilityai/stable-diffusion-xl-base-1.0
+resolution: 1024
+steps: 40
+guidance_scale: 7.0
+seed: 12345
+dtype: fp16
+
+# Style tokens are locked across all views so the four images stay consistent.
+style_suffix: >-
+  technical illustration, isolated on pure white background,
+  even lighting, no shadows, sharp focus
+negative_prompt: >-
+  background scenery, cluttered, text, watermark, signature, shadows,
+  perspective distortion, low quality, blurry
+
+views:
+  front: "orthographic front view of {prompt}"
+  side: "orthographic left side view of {prompt}"
+  top: "orthographic top-down view of {prompt}"
+  iso: "isometric three-quarter view of {prompt}"
