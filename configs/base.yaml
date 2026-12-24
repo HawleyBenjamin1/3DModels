@@ -14,6 +14,12 @@ negative_prompt: >-
   background scenery, cluttered, text, watermark, signature, shadows,
   perspective distortion, low quality, blurry
 
+# img2img refinement pass (stage 2): low strength keeps the design,
+# cleans up artifacts across the four views.
+refine:
+  strength: 0.35
+  steps: 30
+
 views:
   front: "orthographic front view of {prompt}"
   side: "orthographic left side view of {prompt}"

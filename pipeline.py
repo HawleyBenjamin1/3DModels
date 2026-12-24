@@ -37,7 +37,7 @@ STAGES = {
     "cad": ("cad", SRC / "cad" / "build_model.py"),
     "validate": ("cad", SRC / "analysis" / "validate.py"),
 }
-STAGE_MILESTONE = {"refine": "M2", "analyze": "M3", "cad": "M4", "validate": "M4"}
+STAGE_MILESTONE = {"analyze": "M3", "cad": "M4", "validate": "M4"}
 
 
 def run_stage(name: str, run_dir: Path) -> None:
