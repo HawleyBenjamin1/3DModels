@@ -9,6 +9,9 @@ pandas==2.2.3
 # CAD geometry
 build123d==0.9.1
 cadquery-ocp
+# ocpsvg>=0.5 needs OCP 8; build123d 0.9.1 pins cadquery-ocp<7.9
+ocpsvg==0.4.0
+bd_warehouse
 
 # Mesh processing
 trimesh==4.5.3

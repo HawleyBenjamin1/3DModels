@@ -6,6 +6,7 @@ under runs/<slug>/:  views/*.png -> alpha/*.png -> part_spec.yaml -> out/*.
 
 Usage:
     python pipeline.py new <slug> "<prompt>"
+    python pipeline.py direct <slug> "<functional description>"
     python pipeline.py views <slug>
     python pipeline.py refine <slug>
     python pipeline.py analyze <slug>
@@ -69,6 +70,29 @@ def cmd_new(args: argparse.Namespace) -> None:
     print(f"created run '{args.slug}' at {path.relative_to(ROOT)}/")
 
 
+def cmd_direct(args: argparse.Namespace) -> None:
+    """Scaffold a run for the research-driven direct CAD path.
+
+    Stages: research.md (sourced dimensions) -> params.yaml (provenance)
+    -> build_model.py (build123d) -> out/ (STEP/STL + renders).
+    """
+    path = RUNS_DIR / args.slug
+    if path.exists():
+        sys.exit(f"error: run '{args.slug}' already exists at {path}")
+    (path / "out").mkdir(parents=True)
+    (ROOT / "parts").mkdir(exist_ok=True)
+    (path / "prompt.txt").write_text(args.prompt.rstrip("\n") + "\n")
+    (path / "research.md").write_text(
+        f"# Research: {args.slug}\n\n"
+        f"Functional description: {args.prompt}\n\n"
+        "## Findings (every dimension needs a source)\n\n"
+    )
+    (path / "params.yaml").write_text(
+        "# Named parameters, units, provenance comments referencing research.md.\n"
+    )
+    print(f"created direct run '{args.slug}' at {path.relative_to(ROOT)}/")
+
+
 def cmd_stage(args: argparse.Namespace) -> None:
     run_stage(args.command, resolve_run(args.slug))
 
@@ -87,6 +111,11 @@ def main() -> None:
     p_new.add_argument("slug")
     p_new.add_argument("prompt")
     p_new.set_defaults(func=cmd_new)
+
+    p_direct = sub.add_parser("direct", help="scaffold a research-driven direct CAD run")
+    p_direct.add_argument("slug")
+    p_direct.add_argument("prompt")
+    p_direct.set_defaults(func=cmd_direct)
 
     for name in STAGES:
         p = sub.add_parser(name, help=f"run the '{name}' stage")

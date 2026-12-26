@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "build123d": {
+        "type": "local",
+        "command": [
+          "uv",
+          "tool",
+          "run",
+          "--python",
+          "3.12",
+          "build123d-mcp@latest",
+          "--library",
+          "/home/ben/projects/3dmodels/parts"
+        ],
+        "cwd": "/home/ben/projects/3dmodels"
+      }
+    }
+  }
+}
